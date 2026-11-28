@@ -1,19 +1,57 @@
 "use client";
 
 import { Info } from "lucide-react";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { PairCard } from "@/components/pair-card";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { HOW_IT_WORKS as COPY } from "@/content/how-it-works";
 import { cn } from "@/lib/utils";
 
+const SEEN_KEY = "pickle-time:how-it-works-seen";
+
+function hasSeen(): boolean {
+  try {
+    return localStorage.getItem(SEEN_KEY) !== null;
+  } catch {
+    // Storage blocked: never auto-open rather than reopen on every load.
+    return true;
+  }
+}
+
+const seenListeners = new Set<() => void>();
+
+function markSeen() {
+  try {
+    localStorage.setItem(SEEN_KEY, "1");
+  } catch {}
+  seenListeners.forEach((fn) => fn());
+}
+
+function subscribeSeen(fn: () => void) {
+  seenListeners.add(fn);
+  window.addEventListener("storage", fn);
+  return () => {
+    seenListeners.delete(fn);
+    window.removeEventListener("storage", fn);
+  };
+}
+
 export function HowItWorksButton() {
-  const [open, setOpen] = useState(false);
+  // The server snapshot counts as seen, so the sheet only auto-opens on the client after hydration.
+  const seen = useSyncExternalStore(subscribeSeen, hasSeen, () => true);
+  const [manualOpen, setManualOpen] = useState(false);
+  const open = manualOpen || !seen;
+
+  const close = () => {
+    markSeen();
+    setManualOpen(false);
+  };
+
   return (
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => setManualOpen(true)}
         aria-label={COPY.buttonLabel}
         title={COPY.buttonLabel}
         data-testid="how-it-works-button"
@@ -21,7 +59,7 @@ export function HowItWorksButton() {
       >
         <Info className="size-5" />
       </button>
-      <HowItWorks open={open} onClose={() => setOpen(false)} />
+      <HowItWorks open={open} onClose={close} />
     </>
   );
 }
