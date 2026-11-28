@@ -30,7 +30,7 @@ There is no Gold, Silver, or Bronze bracket and no separate 3rd-place game.
 | `/schedule` | Every round by court, with an "All / My team" filter, results, and the "You play next" banner |
 | `/pools` | Overall standings (the seeding table), with per-group tables underneath |
 | `/bracket` | One tree: quarterfinals, semis (seeds 1 and 2 bye in), and the Final. Semifinal losers share 3rd |
-| `/teams` | Free Agent Pool. Players are listed on their own, not grouped onto teams. The nav label stays Players. |
+| `/teams` | Free Agent Pool. Players are listed on their own, not grouped onto teams. Default names ("Player 7") and blank names stay hidden until the desk gives that player a real name. The nav label stays Players. |
 | `/players/[id]` | Player page: photo (or initials), name, nickname, about, and stats |
 | `/players/[id]/edit?token=…` | The player's own editor (photo, nickname, bio, stats) |
 | `/admin` | Tournament desk (passcode) |

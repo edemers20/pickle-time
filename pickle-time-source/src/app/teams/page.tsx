@@ -7,7 +7,7 @@ import { useViewingTeam } from "@/components/my-team";
 import { useOpenPlayer } from "@/components/open-player";
 import { PairCard } from "@/components/pair-card";
 import { Input } from "@/components/ui/input";
-import { compareNames, teamLabel, teamRoster, type Player, type TourneyState } from "@/lib/tourney";
+import { compareNames, isPlaceholderName, teamLabel, teamRoster, type Player, type TourneyState } from "@/lib/tourney";
 
 export default function TeamsPage() {
   return <WithState>{(state) => <Players state={state} />}</WithState>;
@@ -37,7 +37,7 @@ function Players({ state }: { state: TourneyState }) {
 
 function Pool({ state, needle, query }: { state: TourneyState; needle: string; query: string }) {
   const openPlayer = useOpenPlayer();
-  const players = state.players.filter((p) => p.name.trim() && matches(p, needle)).sort((a, b) => compareNames(a.name, b.name) || a.id - b.id);
+  const players = state.players.filter((p) => !isPlaceholderName(p.name) && matches(p, needle)).sort((a, b) => compareNames(a.name, b.name) || a.id - b.id);
   if (!players.length) return <EmptyState title={query.trim() ? `No one matches "${query}"` : "Players will be posted soon"} />;
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4" data-testid="player-pool">
