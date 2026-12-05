@@ -1,20 +1,20 @@
 # Pickle Time
 
-A mobile-first site for a 15-team doubles pickleball tournament (30 players, 3 courts). The clock runs 3:00 PM to 7:00 PM. Everyone opens the same link:
+A mobile-first site for a 13-team doubles pickleball tournament (26 players, 3 courts). The clock runs 3:00 PM to 7:00 PM. Everyone opens the same link:
 
 - **Spectators** follow live scores, group standings, the playoff bracket and player cards.
 - **Players** also pick their team once to see "You play next: vs X on Court N at T", and edit their own player card from a personal link.
 - **The admin** enters scores, seeds the playoffs, moves teams between slots, hands out byes, creates ad-hoc matches and edits teams and players.
 
-It ships with placeholder teams (Team 1 through Team 15) and a free-agent player list, so it works right away. Rename teams and players from the admin desk, then untick "sample roster" under Settings. Groups are Red, Green, and Blue. The database still stores those as A, B, and C.
+It ships with placeholder teams (Team 1 through Team 13) and a free-agent player list, so it works right away. Rename teams and players from the admin desk, then untick "sample roster" under Settings. Groups are Red, Green, and Blue. The database still stores those as A, B, and C.
 
 ## Tournament format
 
 | Phase | Time | Details |
 | --- | --- | --- |
 | Start buffer | 0:00 to 0:10 | Check-in and warm-up. |
-| Group play | 0:10 to 1:50 | 3 groups of 5 (Red on Court 1, Green on Court 2, Blue on Court 3). Full round robin, 10 rounds of 10 minutes (round 1 at 0:10 through round 10 at 1:40). To 11, win by 1, 8-minute cap. Order by group position: 1v2, 3v4, 1v5, 2v3, 4v5, 1v3, 2v5, 1v4, 3v5, 2v4, so no team plays back-to-back. |
-| Seeding | 1:50 | All 15 teams on one table, ignoring group: wins, then point differential with each game's margin capped at ±7, then fewest points allowed, then head-to-head if they played, otherwise stable order. Seeds 1 and 2 bye to the semis, 3 to 6 play a quarterfinal, 7 to 15 are done. |
+| Group play | 0:10 to 1:50 | 13 teams on 3 courts: Red has 5 on Court 1, Green has 4 on Court 2, Blue has 4 on Court 3. Every team plays exactly 4 group games. Court 1 runs a full 5-team round robin across 10 rounds of 10 minutes (to 11, win by 1, 8-minute cap). Courts 2 and 3 each run a 4-team round robin for rounds 1–6 (3 games each), then switch teams across courts for rounds 7–8 so those pairs get a 4th game while Court 1 keeps finishing its rotation. Courts 2 and 3 are open play for rounds 9–10. |
+| Seeding | 1:50 | All 13 teams on one table, ignoring group: wins, then point differential with each game's margin capped at ±7, then fewest points allowed, then head-to-head if they played, otherwise stable order. Top 6 keep playing: seeds 1 and 2 bye to the semis, 3 to 6 play a quarterfinal. Seeds 7 to 13 are done after group play. |
 | Quarterfinals | 1:55 to 2:06 | Court 1: seed 3 vs seed 6. Court 2: seed 4 vs seed 5. To 11, win by 2, 11-minute cap. Court 3 is open so seeds 1 and 2 can warm up. |
 | Semifinals | 2:08 to 2:19 | Court 1: seed 1 vs the winner of seeds 4 and 5. Court 2: seed 2 vs the winner of seeds 3 and 6. Same cap. The losers share 3rd. |
 | Final | 2:21 to about 2:50 | Court 1 only: the two semifinal winners. To 11, win by 2, no cap. |
@@ -30,6 +30,7 @@ There is no Gold, Silver, or Bronze bracket and no separate 3rd-place game.
 | `/schedule` | Every round by court, with an "All / My team" filter, results, and the "You play next" banner |
 | `/pools` | Overall standings (the seeding table), with per-group tables underneath |
 | `/bracket` | One tree: quarterfinals, semis (seeds 1 and 2 bye in), and the Final. Semifinal losers share 3rd |
+| `/results` | After the final score is in: a scrollable recap from champions → second → third → semifinalist → the rest of the field. Shows in the nav once the tournament is complete. |
 | `/teams` | Free Agent Pool. Players are listed on their own, not grouped onto teams. Default names ("Player 7") and blank names stay hidden until the desk gives that player a real name. The nav label stays Players. |
 | `/players/[id]` | Player page: photo (or initials), name, nickname, about, and stats |
 | `/players/[id]/edit?token=…` | The player's own editor (photo, nickname, bio, stats) |

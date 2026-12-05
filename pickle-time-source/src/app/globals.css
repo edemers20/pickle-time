@@ -293,4 +293,9 @@
       radial-gradient(circle at 20% -10%, oklch(0.9 0.2 122 / 18%), transparent 45%),
       radial-gradient(circle at 110% 10%, oklch(0.75 0.15 200 / 16%), transparent 40%);
   }
+
+  .results-scroll {
+    scrollbar-width: thin;
+    scroll-padding-block: 0.5rem;
+  }
 }

@@ -25,7 +25,7 @@ export const HOW_IT_WORKS = {
     items: [
       {
         q: "How many games will I play?",
-        a: "We'll def start with a round robin style thing, so everyone will play at least 4 games. There will also be courtspace to do a bit of open play and whatnot",
+        a: "Everyone gets 4 games in group play. If you finish in the top 6 overall you keep going in the playoffs (seeds 1 and 2 bye to the semis; 3–6 play a quarterfinal). Seeds 7–13 are done after groups, with court space left for open play.",
       },
       {
         q: "Will there be a prize?",

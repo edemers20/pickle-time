@@ -252,6 +252,9 @@ export function MatchCard({
       {header === "court" && (
         <p className="text-sm font-semibold" data-testid="match-card-header">
           Court {match.court}
+          {match.phase === "pool" && match.pool === null ? (
+            <span className="font-normal text-muted-foreground"> (Crossover)</span>
+          ) : null}
         </p>
       )}
       <Matchup match={match} state={state} myTeam={myTeam} compact={compact} stacked={stacked} />
