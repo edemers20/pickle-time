@@ -360,7 +360,7 @@ export function resultsRecap(teams: Team[], matches: Match[]): ResultsEntry[] {
   const push = (e: ResultsEntry | null) => {
     if (e) out.push(e);
   };
-  push(entry("champion", "Champions", champId, 1));
+  push(entry("champion", "First Place Winners", champId, 1));
   push(entry("second", "Second place", secondId, 2));
   if (sfLosers[0] != null) push(entry("third", "Third place", sfLosers[0], 3));
   if (sfLosers[1] != null) push(entry("semifinalist", "Semifinalist", sfLosers[1], 4));

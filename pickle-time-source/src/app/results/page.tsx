@@ -42,7 +42,6 @@ function Results({ state }: { state: TourneyState }) {
       <header className="space-y-1">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground">Results</p>
         <h1 className="font-display text-3xl font-bold uppercase">The recap</h1>
-        <p className="text-sm text-muted-foreground">Scroll through every pair, starting with the champions.</p>
       </header>
 
       <div

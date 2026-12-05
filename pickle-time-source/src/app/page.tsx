@@ -39,7 +39,7 @@ function Home({ state }: { state: TourneyState }) {
           <Card className="flex-row items-center gap-4 bg-gradient-to-r from-amber-400/25 to-transparent px-5 transition-opacity hover:opacity-95">
             <Trophy className="size-10 text-amber-300" />
             <div className="min-w-0 flex-1">
-              <p className="text-xs font-semibold uppercase tracking-wider text-amber-300">Champions</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-amber-300">First Place Winners</p>
               <p className="font-display text-3xl font-bold uppercase">{teamLabel(champion, state)}</p>
               {done ? <p className="mt-1 text-sm text-muted-foreground">Tap for the full Results recap →</p> : null}
             </div>
