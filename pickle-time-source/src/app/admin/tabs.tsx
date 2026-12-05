@@ -598,8 +598,13 @@ export function PairingTab({ state }: { state: TourneyState }) {
       <div className="grid gap-4 lg:grid-cols-3">
         {courts.map(({ pool, court, teams }) => (
           <section key={pool} className="space-y-2" data-testid={`pair-court-${court}`}>
-            <h3 className="font-display text-lg font-bold uppercase">Court {court}</h3>
-            <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
+            <div className="flex items-baseline justify-between gap-2">
+              <h3 className="font-display text-lg font-bold uppercase">Court {court}</h3>
+              <p className="text-xs font-medium text-muted-foreground" data-testid={`pair-court-${court}-count`}>
+                {teams.length} {teams.length === 1 ? "team" : "teams"}
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-2">
               {teams.map((team) => {
                 const seats = state.players.filter((p) => p.teamId === team.id).sort((a, b) => a.slot - b.slot || a.id - b.id);
                 const name = teamDisplayName(team, state.players);
