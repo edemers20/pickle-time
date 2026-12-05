@@ -8,7 +8,19 @@ import { EmptyState, MatchCard, StatusBadge, WithState } from "@/components/bits
 import { useViewingTeam } from "@/components/my-team";
 import { SlidingTabPanel } from "@/components/sliding-tab-panel";
 import { cn } from "@/lib/utils";
-import { clockTime, CODES, COURTS, displayStatus, isDone, roundLabel, teamLabel, winnerOf, type Match, type TourneyState } from "@/lib/tourney";
+import {
+  clockTime,
+  CODES,
+  COURTS,
+  displayStatus,
+  isDone,
+  roundLabel,
+  teamLabel,
+  tournamentComplete,
+  winnerOf,
+  type Match,
+  type TourneyState,
+} from "@/lib/tourney";
 
 export default function HomePage() {
   return <WithState>{(state) => <Home state={state} />}</WithState>;
@@ -18,17 +30,21 @@ function Home({ state }: { state: TourneyState }) {
   const [court, setCourt] = useState(COURTS[0]);
   const final = state.matches.find((m) => m.code === CODES.final);
   const champion = final ? state.teams.find((t) => t.id === winnerOf(final)) : undefined;
+  const done = tournamentComplete(state.matches);
 
   return (
     <div className="space-y-8">
       {champion && state.settings.teamsRevealed && (
-        <Card className="flex-row items-center gap-4 bg-gradient-to-r from-amber-400/25 to-transparent px-5">
-          <Trophy className="size-10 text-amber-300" />
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-amber-300">Champions</p>
-            <p className="font-display text-3xl font-bold uppercase">{teamLabel(champion, state)}</p>
-          </div>
-        </Card>
+        <Link href="/results" className="block" data-testid="champions-banner">
+          <Card className="flex-row items-center gap-4 bg-gradient-to-r from-amber-400/25 to-transparent px-5 transition-opacity hover:opacity-95">
+            <Trophy className="size-10 text-amber-300" />
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-semibold uppercase tracking-wider text-amber-300">Champions</p>
+              <p className="font-display text-3xl font-bold uppercase">{teamLabel(champion, state)}</p>
+              {done ? <p className="mt-1 text-sm text-muted-foreground">Tap for the full Results recap →</p> : null}
+            </div>
+          </Card>
+        </Link>
       )}
 
       <section>

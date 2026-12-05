@@ -126,6 +126,7 @@ export function gameFormat(round: number): string {
 
 /** What a court is used for when it has no scheduled match in a playoff round. */
 export function courtNote(round: number, court: number): string | null {
+  if (round >= 9 && round <= POOL_ROUNDS && court !== 1) return "Open play (Court 1 finishing group play)";
   if (round === ROUND_QF && court === 3) return "Open for seeds 1 and 2 to warm up";
   if (round === ROUND_SEMIS && court === 3) return "Open play";
   if (round === ROUND_FINAL && court !== 1) return "Final is on Court 1";
@@ -296,9 +297,78 @@ export function overallStandings(teams: Team[], matches: Match[]): OverallRow[] 
   return ordered;
 }
 
-/** Seeds 1-15 straight from the overall table. */
+/** Seeds 1-N straight from the overall table. */
 export function computeSeeds(teams: Team[], matches: Match[]): { teamId: number; seed: number }[] {
   return overallStandings(teams, matches).map((r) => ({ teamId: r.team.id, seed: r.rank }));
+}
+
+/** True once the championship final has a final score. */
+export function tournamentComplete(matches: Match[]): boolean {
+  const final = matches.find((m) => m.code === CODES.final);
+  return final != null && final.status === "final" && winnerOf(final) !== null;
+}
+
+export type ResultsPlace =
+  | "champion"
+  | "second"
+  | "third"
+  | "semifinalist"
+  | "field";
+
+export type ResultsEntry = {
+  place: ResultsPlace;
+  title: string;
+  team: Team;
+  record: TeamRecord;
+  /** Display order in the recap scroll (1 = champion). */
+  order: number;
+};
+
+/**
+ * Fun recap order after the final: champion, runner-up, third, the other
+ * semifinalist, then everyone else by seed / overall standing.
+ * Semifinal losers share 3rd on the bracket; the recap still walks them as
+ * third then semifinalist so the scroll has a beat for each pair.
+ */
+export function resultsRecap(teams: Team[], matches: Match[]): ResultsEntry[] {
+  const final = matches.find((m) => m.code === CODES.final);
+  if (!final || final.status !== "final") return [];
+  const champId = winnerOf(final);
+  const secondId = loserOf(final);
+  if (champId === null || secondId === null) return [];
+
+  const sfLosers = [CODES.sf1, CODES.sf2]
+    .map((code) => matches.find((m) => m.code === code))
+    .map((m) => (m && m.status === "final" ? loserOf(m) : null))
+    .filter((id): id is number => id !== null);
+
+  // Prefer seed order so the higher seed appears as "third".
+  const bySeed = new Map(teams.filter((t) => t.seed !== null).map((t) => [t.id, t.seed!]));
+  sfLosers.sort((a, b) => (bySeed.get(a) ?? 99) - (bySeed.get(b) ?? 99));
+
+  const used = new Set<number>([champId, secondId, ...sfLosers]);
+  const standing = overallStandings(teams, matches);
+  const field = standing.filter((r) => !used.has(r.team.id));
+
+  const entry = (place: ResultsPlace, title: string, teamId: number, order: number): ResultsEntry | null => {
+    const team = teams.find((t) => t.id === teamId);
+    if (!team) return null;
+    return { place, title, team, record: teamRecord(teamId, matches), order };
+  };
+
+  const out: ResultsEntry[] = [];
+  const push = (e: ResultsEntry | null) => {
+    if (e) out.push(e);
+  };
+  push(entry("champion", "Champions", champId, 1));
+  push(entry("second", "Second place", secondId, 2));
+  if (sfLosers[0] != null) push(entry("third", "Third place", sfLosers[0], 3));
+  if (sfLosers[1] != null) push(entry("semifinalist", "Semifinalist", sfLosers[1], 4));
+  field.forEach((row, i) => {
+    const seed = bySeed.get(row.team.id) ?? row.rank;
+    push(entry("field", i === 0 ? `The field · #${seed}` : `#${seed}`, row.team.id, 5 + i));
+  });
+  return out;
 }
 
 /**

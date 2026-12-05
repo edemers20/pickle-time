@@ -8,6 +8,8 @@ import { SlidingTabPanel } from "@/components/sliding-tab-panel";
 import {
   clockRange,
   clockTime,
+  courtNote,
+  COURTS,
   isDone,
   POOL_ROUNDS,
   ROUND_FINAL,
@@ -125,6 +127,18 @@ function Matchups({
                 {games.map((m) => (
                   <MatchCard key={m.id} match={m} state={state} myTeam={myTeam} header="court" />
                 ))}
+                {COURTS.filter((c) => !games.some((m) => m.court === c))
+                  .map((c) => ({ court: c, note: courtNote(round, c) }))
+                  .filter((x) => x.note)
+                  .map(({ court, note }) => (
+                    <div
+                      key={`note-${round}-${court}`}
+                      className="flex min-h-[4.5rem] items-center rounded-xl bg-card/60 px-3 py-2 text-sm text-muted-foreground"
+                      data-testid={`court-note-${round}-${court}`}
+                    >
+                      Court {court}: {note}
+                    </div>
+                  ))}
               </div>
             </div>
           );

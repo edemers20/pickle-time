@@ -221,7 +221,7 @@ export function PlayoffsTab({ state }: { state: TourneyState }) {
 
   async function generate() {
     const msg = complete
-      ? "Seed all 15 teams from the standings? This fills the quarterfinals (seeds 3 to 6), places seeds 1 and 2 in the semis, and clears playoff results."
+      ? "Seed all 13 teams from the standings? This fills the quarterfinals (seeds 3 to 6), places seeds 1 and 2 in the semis, and clears playoff results."
       : "Group play isn't finished yet. Seed from the current standings anyway? This fills the quarterfinals and semis and clears playoff results.";
     if (!window.confirm(msg)) return;
     await run({ action: "generateSeeding" }, "Playoffs seeded from standings");
@@ -235,7 +235,7 @@ export function PlayoffsTab({ state }: { state: TourneyState }) {
             <Wand2 className="size-4 text-primary" /> Seed the playoffs
           </CardTitle>
           <CardDescription>
-            One table for all 15 teams: wins, point differential capped at ±7, fewest points allowed, then head-to-head. Seeds 3 to 6 fill the quarterfinals. Seeds 1 and 2
+            One table for all 13 teams: wins, point differential capped at ±7, fewest points allowed, then head-to-head. Seeds 3 to 6 fill the quarterfinals. Seeds 1 and 2
             go straight to the semis, and their opponents stay open until those quarterfinals are final. You can still put any team in any slot.
           </CardDescription>
         </CardHeader>

@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { Suspense, useState } from "react";
 import { usePathname } from "next/navigation";
-import { CalendarClock, GitBranch, Home, Lock, Table2, Users } from "lucide-react";
+import { CalendarClock, GitBranch, Home, Lock, Medal, Table2, Users } from "lucide-react";
 import { PlayerAvatar } from "@/components/bits";
 import { HowItWorksButton } from "@/components/how-it-works";
 import { ProfileSheet } from "@/components/welcome";
 import { cn } from "@/lib/utils";
 import { usePlayerSession } from "@/components/player-session";
 import { useTourney } from "@/components/tourney-provider";
+import { tournamentComplete } from "@/lib/tourney";
 
 const NAV = [
   { href: "/", label: "Now", icon: Home },
@@ -18,6 +19,8 @@ const NAV = [
   { href: "/bracket", label: "Bracket", icon: GitBranch },
   { href: "/teams", label: "Players", icon: Users },
 ];
+
+const RESULTS_NAV = { href: "/results", label: "Results", icon: Medal };
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -37,15 +40,18 @@ function PathAware({ render }: { render: (pathname: string) => React.ReactNode }
   );
 }
 
-function navItems(isAdmin: boolean) {
-  return isAdmin ? [...NAV, { href: "/admin", label: "Desk", icon: Lock }] : NAV;
+function navItems(isAdmin: boolean, showResults: boolean) {
+  const base = showResults ? [...NAV.slice(0, 4), RESULTS_NAV, NAV[4]] : NAV;
+  return isAdmin ? [...base, { href: "/admin", label: "Desk", icon: Lock }] : base;
 }
 
 function DesktopNav({ pathname }: { pathname: string }) {
   const { isAdmin } = usePlayerSession();
+  const { state } = useTourney();
+  const showResults = !!state && tournamentComplete(state.matches);
   return (
     <nav className="ml-4 hidden items-center gap-1 md:flex">
-      {navItems(isAdmin).map((n) => (
+      {navItems(isAdmin, showResults).map((n) => (
         <Link
           key={n.href}
           href={n.href}
@@ -92,7 +98,9 @@ function AccountControl({ onProfile }: { onProfile: () => void }) {
 
 function MobileNav({ pathname }: { pathname: string }) {
   const { isAdmin } = usePlayerSession();
-  const items = navItems(isAdmin);
+  const { state } = useTourney();
+  const showResults = !!state && tournamentComplete(state.matches);
+  const items = navItems(isAdmin, showResults);
   return (
     <nav className="fixed inset-x-0 bottom-0 z-30 bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
       <div className={cn("mx-auto grid max-w-md", items.length > 5 ? "grid-cols-6" : "grid-cols-5")}>
