@@ -112,7 +112,7 @@ function ResultsCard({ entry, state }: { entry: ResultsEntry; state: TourneyStat
             {entry.record.played > 0 ? (
               <span>
                 {" "}
-                · {entry.record.pf} scored · {entry.record.pa} allowed
+                {entry.record.pf} scored, {entry.record.pa} allowed
               </span>
             ) : null}
           </p>

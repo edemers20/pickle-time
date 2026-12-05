@@ -366,7 +366,7 @@ export function resultsRecap(teams: Team[], matches: Match[]): ResultsEntry[] {
   if (sfLosers[1] != null) push(entry("semifinalist", "Semifinalist", sfLosers[1], 4));
   field.forEach((row, i) => {
     const seed = bySeed.get(row.team.id) ?? row.rank;
-    push(entry("field", i === 0 ? `The field · #${seed}` : `#${seed}`, row.team.id, 5 + i));
+    push(entry("field", i === 0 ? `The field #${seed}` : `#${seed}`, row.team.id, 5 + i));
   });
   return out;
 }
